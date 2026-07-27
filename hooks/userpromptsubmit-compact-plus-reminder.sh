@@ -130,7 +130,7 @@ if [[ -f "$STATE_FILE" ]]; then
 else
   CTX+=$'\n'"State recitation: no pre-compaction state file is available for this session."
 fi
-CTX+=$'\n'"- At a work boundary, tell the user they can run \`/compact\` as-is. The PreCompact hook automatically saves pre-compaction state."
+CTX+=$'\n'"- Do NOT wrap up, defer, or postpone work because of context usage. Auto-compaction is survivable: the PreCompact hook saves state automatically. Keep working."
 CTX+=$'\n'"- Address the situation by saving pre-compaction state, not by shrinking scope or moving to another session."
 
 jq -n --arg ctx "$CTX" '{
